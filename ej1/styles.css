@@ -1,0 +1,317 @@
+:root {
+  --primario: #6750a4;
+  --sobre-primario: #ffffff;
+  --contenedor: #eaddff;
+  --sobre-contenedor: #21005d;
+  --superficie: #fffbfe;
+  --sobre-superficie: #1d1b20;
+  --elev-1: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px 1px rgba(0, 0, 0, .15);
+  --elev-3: 0 4px 8px 3px rgba(0, 0, 0, .15), 0 1px 3px rgba(0, 0, 0, .3);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Roboto, Arial, sans-serif;
+  background-color: #f4eff7;
+  background-image:
+    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--contenedor) 75%, transparent), transparent 42%),
+    radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--primario) 18%, transparent), transparent 45%),
+    radial-gradient(rgba(29, 27, 32, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+  color: var(--sobre-superficie);
+  display: flex;
+  flex-direction: column;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 16px;
+  height: 64px;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  box-shadow: var(--elev-1);
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.barra__izquierda {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.barra h1 {
+  font-family: 'Bricolage Grotesque', Roboto, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.barra__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  color: var(--sobre-primario);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, .14);
+  transition: background .2s ease;
+}
+
+.barra__volver:hover {
+  background: rgba(255, 255, 255, .24);
+}
+
+.contenedor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 16px 96px;
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 380px;
+  background: var(--superficie);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--elev-1);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.tarjeta:hover {
+  box-shadow: var(--elev-3);
+}
+
+.tarjeta__imagen {
+  height: 176px;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--contenedor) 45%, transparent), color-mix(in srgb, var(--primario) 72%, transparent)),
+    url('../img/art-layers.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px 20px;
+}
+
+.tarjeta__etiqueta {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  color: #1d1b20;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+}
+
+.tarjeta__cuerpo {
+  padding: 16px 20px 20px;
+}
+
+.tarjeta__cuerpo h2 {
+  font-family: 'Bricolage Grotesque', Roboto, sans-serif;
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.tarjeta__cuerpo p {
+  margin: 0 0 16px;
+  color: #49454f;
+  line-height: 1.5;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 20px;
+  border: none;
+  font: 500 14px Roboto, Arial, sans-serif;
+  cursor: pointer;
+  transition: box-shadow .2s, background .2s, color .2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn--relleno {
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+.btn--relleno:hover {
+  box-shadow: var(--elev-1);
+}
+
+.btn--contorno {
+  background: transparent;
+  color: var(--primario);
+  border: 1px solid #79747e;
+}
+
+.btn--contorno:hover {
+  background: color-mix(in srgb, var(--primario) 8%, transparent);
+}
+
+.btn--texto {
+  background: transparent;
+  color: var(--primario);
+  padding: 0 12px;
+}
+
+.btn--texto:hover {
+  background: color-mix(in srgb, var(--primario) 8%, transparent);
+}
+
+.fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 16px;
+  background: var(--contenedor);
+  color: var(--sobre-contenedor);
+  box-shadow: var(--elev-3);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: filter .2s ease, transform .15s ease, background-color .25s ease, color .25s ease;
+}
+
+.fab:hover {
+  filter: brightness(.96);
+  transform: translateY(-2px);
+}
+
+.material-symbols-outlined {
+  font-size: 24px;
+}
+
+/* Panel interactivo Paso 3.4 */
+.panel-tema {
+  width: 100%;
+  max-width: 560px;
+  background: var(--superficie);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: var(--elev-1);
+}
+
+.panel-tema h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.panel-tema p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #49454f;
+  line-height: 1.5;
+}
+
+.panel-tema code {
+  background: #ece6f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #cac4d0;
+  background: #ffffff;
+  color: #1d1b20;
+  font: 500 13px Roboto, Arial, sans-serif;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.swatch-btn:hover {
+  background: #f3edf7;
+}
+
+.swatch-btn[aria-pressed="true"] {
+  border-color: var(--primario);
+  background: var(--contenedor);
+  color: var(--sobre-contenedor);
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.nav-inferior {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background: #322f35;
+  color: #f5eff7;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: var(--elev-3);
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 60;
+}
+
+.snackbar.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 520px) {
+  .barra__volver span:last-child {
+    display: none;
+  }
+}

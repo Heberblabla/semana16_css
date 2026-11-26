@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesto 4 - Registro con Material Web y Servidor Local</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+  </script>
+  <script type="module">
+    import '@material/web/all.js';
+    import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
+    if (typescaleStyles && typescaleStyles.styleSheet) {
+      document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <div class="top-bar__brand">
+        <span class="material-symbols-outlined" aria-hidden="true">how_to_reg</span>
+        <h1>Propuesto 4 · Material Web</h1>
+      </div>
+      <a class="back-link" href="../index.html">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span>Menú</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div id="aviso-file" class="aviso-file" hidden>
+      <strong>Ejecución vía file:// detectada:</strong> para cargar los módulos ES de Material Web
+      abra esta carpeta mediante un servidor local en Windows (<code>npx http-server -p 8080</code>)
+      o desde GitHub Pages.
+    </div>
+
+    <section class="card-shell" aria-labelledby="registro-title">
+      <div class="hero-banner">
+        <span class="hero-banner__badge">Web Components oficiales · Tema Bosque Esmeralda</span>
+      </div>
+
+      <div class="card-head">
+        <div>
+          <h2 id="registro-title" class="md-typescale-headline-medium">Registro de Estudiante</h2>
+          <p class="md-typescale-body-medium">
+            Pantalla construida con Web Components oficiales de <code>@material/web</code>.
+          </p>
+        </div>
+        <span class="theme-pill">Tema: --md-sys-color-primary (#006B54)</span>
+      </div>
+
+      <form id="registro-form">
+        <div class="form-grid">
+          <md-outlined-text-field
+            id="reg-nombre"
+            label="Nombres y apellidos"
+            required
+            supporting-text="Obligatorio"
+          ></md-outlined-text-field>
+
+          <md-outlined-text-field
+            id="reg-correo"
+            label="Correo institucional"
+            type="email"
+            required
+            supporting-text="Ej. u20260001@utp.edu.pe"
+          ></md-outlined-text-field>
+
+          <md-outlined-text-field
+            id="reg-carrera"
+            label="Carrera / Código"
+            supporting-text="Opcional"
+          ></md-outlined-text-field>
+
+          <md-outlined-text-field
+            id="reg-pass"
+            label="Contraseña"
+            type="password"
+            required
+            minlength="6"
+            supporting-text="Mínimo 6 caracteres"
+          ></md-outlined-text-field>
+        </div>
+
+        <md-divider style="margin: 22px 0;"></md-divider>
+
+        <div class="prefs-section">
+          <label class="control-row">
+            <span class="control-row__label">
+              <md-checkbox id="chk-terminos" touch-target="wrapper"></md-checkbox>
+              <span>
+                <strong>Acepto los términos y política de privacidad *</strong>
+                <span class="control-row__hint">Casilla obligatoria (&lt;md-checkbox&gt;)</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="control-row">
+            <span class="control-row__label">
+              <md-checkbox id="chk-boletin" checked touch-target="wrapper"></md-checkbox>
+              <span>
+                <strong>Recibir guías de práctica por correo</strong>
+                <span class="control-row__hint">Opcional (&lt;md-checkbox&gt;)</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="control-row">
+            <span class="control-row__label">
+              <span>
+                <strong>Activar notificaciones en tiempo real</strong>
+                <span class="control-row__hint">Interruptor oficial (&lt;md-switch&gt;)</span>
+              </span>
+            </span>
+            <md-switch id="sw-notif" selected></md-switch>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <md-text-button id="btn-ya-cuenta" type="button">Ya tengo cuenta</md-text-button>
+          <md-outlined-button id="btn-limpiar" type="button">Limpiar</md-outlined-button>
+          <md-filled-tonal-button id="btn-demo" type="button">Autocompletar demo</md-filled-tonal-button>
+          <md-filled-button id="btn-registrar" type="submit">Crear cuenta</md-filled-button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card-shell" aria-labelledby="docs-title">
+      <div class="card-head">
+        <div>
+          <h2 id="docs-title" class="md-typescale-title-large">Documentación: Cómo levantar el servidor local en Windows</h2>
+          <p class="md-typescale-body-medium">
+            Los Web Components de Material Web se importan como módulos ES mediante
+            <code>&lt;script type="importmap"&gt;</code>, por lo que requieren HTTP o HTTPS.
+          </p>
+        </div>
+      </div>
+
+      <div class="docs-grid">
+        <article class="doc-step">
+          <h3>
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            1. Instalar Node.js LTS
+          </h3>
+          <p>
+            Descargue el instalador <strong>LTS (.msi)</strong> desde <code>nodejs.org</code>,
+            mantenga marcada la opción <strong>Add to PATH</strong> y luego cierre y vuelva a
+            abrir sus terminales o VS Code.
+          </p>
+          <div class="cmd-box">
+            <span>node -v &amp;&amp; npm -v</span>
+            <button class="copy-btn" type="button" data-copy="node -v && npm -v">Copiar</button>
+          </div>
+        </article>
+
+        <article class="doc-step">
+          <h3>
+            <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+            2. Levantar servidor en CMD
+          </h3>
+          <p>
+            Ubíquese dentro de la carpeta del proyecto en Símbolo del sistema (CMD) y ejecute el
+            servidor estático en el puerto 8080:
+          </p>
+          <div class="cmd-box">
+            <span>npx http-server -p 8080</span>
+            <button class="copy-btn" type="button" data-copy="npx http-server -p 8080">Copiar</button>
+          </div>
+        </article>
+
+        <article class="doc-step">
+          <h3>
+            <span class="material-symbols-outlined" aria-hidden="true">security</span>
+            3. Si usa PowerShell
+          </h3>
+          <p>
+            Si PowerShell muestra error de scripts deshabilitados al ejecutar <code>npm</code> o
+            <code>npx</code>, use CMD o habilite scripts firmados localmente una sola vez:
+          </p>
+          <div class="cmd-box">
+            <span>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</span>
+            <button class="copy-btn" type="button" data-copy="Set-ExecutionPolicy -Scope CurrentUser RemoteSigned">Copiar</button>
+          </div>
+        </article>
+
+        <article class="doc-step">
+          <h3>
+            <span class="material-symbols-outlined" aria-hidden="true">public</span>
+            4. Alternativas y GitHub Pages
+          </h3>
+          <ul>
+            <li>En navegador: abrir <code>http://localhost:8080</code>.</li>
+            <li>En VS Code: extensión <strong>Live Server</strong> (clic derecho → <em>Open with Live Server</em>).</li>
+            <li>En <strong>GitHub Pages</strong>: funciona directo sobre HTTPS sin servidor adicional.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegación secuencial">
+      <a class="nav-btn nav-btn--outlined" href="../propuesto3/index.html">← Propuesto 3</a>
+      <a class="nav-btn nav-btn--filled" href="../cuestionario/index.html">Siguiente: Cuestionario →</a>
+    </nav>
+  </main>
+
+  <md-fab id="fab-ayuda" aria-label="Ayuda del registro" title="Ayuda rápida">
+    <md-icon slot="icon">support_agent</md-icon>
+  </md-fab>
+
+  <md-dialog id="dialog-resultado">
+    <div slot="headline" id="dlg-titulo">Registro completado</div>
+    <div slot="content" id="dlg-contenido"></div>
+    <div slot="actions">
+      <md-text-button id="dlg-cerrar" type="button">Cerrar</md-text-button>
+    </div>
+  </md-dialog>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('aviso-file').hidden = false;
+    }
+
+    const snackbar = document.getElementById('snackbar');
+    let snackTimer;
+
+    function avisar(texto) {
+      snackbar.textContent = texto;
+      snackbar.classList.add('visible');
+      clearTimeout(snackTimer);
+      snackTimer = setTimeout(() => snackbar.classList.remove('visible'), 2600);
+    }
+
+    const nombre = document.getElementById('reg-nombre');
+    const correo = document.getElementById('reg-correo');
+    const carrera = document.getElementById('reg-carrera');
+    const pass = document.getElementById('reg-pass');
+    const chkTerminos = document.getElementById('chk-terminos');
+    const chkBoletin = document.getElementById('chk-boletin');
+    const swNotif = document.getElementById('sw-notif');
+    const dialog = document.getElementById('dialog-resultado');
+    const dlgTitulo = document.getElementById('dlg-titulo');
+    const dlgContenido = document.getElementById('dlg-contenido');
+
+    document.getElementById('btn-demo').addEventListener('click', () => {
+      nombre.value = 'Valeria Quispe Mendoza';
+      correo.value = 'u20261420@utp.edu.pe';
+      carrera.value = 'Ingeniería de Sistemas';
+      pass.value = 'Material3!';
+      chkTerminos.checked = true;
+      avisar('Datos de demostración completados');
+    });
+
+    document.getElementById('btn-limpiar').addEventListener('click', () => {
+      nombre.value = '';
+      correo.value = '';
+      carrera.value = '';
+      pass.value = '';
+      chkTerminos.checked = false;
+      avisar('Formulario reiniciado');
+    });
+
+    document.getElementById('btn-ya-cuenta').addEventListener('click', () => {
+      avisar('Redirección simulada a pantalla de inicio de sesión');
+    });
+
+    document.getElementById('registro-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!nombre.value.trim() || !correo.value.trim() || pass.value.length < 6) {
+        avisar('Completa nombre, correo y contraseña (mín. 6 caracteres)');
+        return;
+      }
+      if (!chkTerminos.checked) {
+        avisar('Debes marcar la casilla de términos para continuar');
+        return;
+      }
+
+      dlgTitulo.textContent = 'Registro exitoso';
+      dlgContenido.textContent = '';
+      const resumen = [
+        ['Estudiante', nombre.value.trim()],
+        ['Correo', correo.value.trim()],
+        ['Carrera', carrera.value.trim() || 'No especificada'],
+        ['Preferencias', `Notificaciones: ${swNotif.selected ? 'Activadas' : 'Desactivadas'} · Boletín: ${chkBoletin.checked ? 'Sí' : 'No'}`]
+      ];
+      resumen.forEach(([clave, valor]) => {
+        const p = document.createElement('p');
+        p.style.margin = '0 0 8px';
+        const strong = document.createElement('strong');
+        strong.textContent = `${clave}: `;
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(valor));
+        dlgContenido.appendChild(p);
+      });
+      dialog.show();
+    });
+
+    document.getElementById('fab-ayuda').addEventListener('click', () => {
+      dlgTitulo.textContent = 'Ayuda de Registro (Material Web)';
+      dlgContenido.textContent = 'Esta interfaz combina md-outlined-text-field, md-checkbox, md-switch, md-divider, md-filled-button, md-fab y md-dialog con tema propio --md-sys-color-*.';
+      dialog.show();
+    });
+
+    document.getElementById('dlg-cerrar').addEventListener('click', () => {
+      dialog.close();
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const cmd = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(cmd);
+          avisar(`Comando copiado: ${cmd}`);
+        } catch {
+          avisar(cmd);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

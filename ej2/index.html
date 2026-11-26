@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 2 - Formulario Material</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="barra-nav" aria-label="Navegación del ejercicio">
+    <a class="enlace-menu" href="../index.html">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      Menú principal
+    </a>
+    <span class="badge-ej">Ejercicio Resuelto 2</span>
+  </nav>
+
+  <main class="tarjeta">
+    <h1>Contacto</h1>
+    <form id="form-contacto">
+      <div class="campo">
+        <input type="text" id="nombre" placeholder=" " required>
+        <label for="nombre">Nombre</label>
+      </div>
+      <div class="campo">
+        <input type="email" id="correo" placeholder=" " required>
+        <label for="correo">Correo</label>
+      </div>
+      <div class="campo">
+        <input type="text" id="asunto" placeholder=" ">
+        <label for="asunto">Asunto</label>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="btn btn--texto" id="cambiar">Cambiar tema</button>
+        <button type="submit" class="btn btn--relleno">Enviar</button>
+      </div>
+    </form>
+  </main>
+
+  <section class="panel-nota" aria-label="Análisis del placeholder">
+    <h2>Análisis (Paso 3.5): ¿Por qué es necesario <code>placeholder=" "</code>?</h2>
+    <p>
+      El selector <code>input:not(:placeholder-shown) + label</code> solo mantiene elevada la
+      etiqueta cuando el navegador puede evaluar si existe un placeholder visible. Si se omite
+      <code>placeholder=" "</code>, <code>:placeholder-shown</code> nunca coincide y al salir
+      del campo la etiqueta vuelve al centro y se superpone al texto escrito.
+    </p>
+    <div class="panel-nota__acciones">
+      <button type="button" class="btn btn--texto" id="toggle-placeholder">
+        Probar sin placeholder en Asunto
+      </button>
+    </div>
+  </section>
+
+  <nav class="barra-nav" aria-label="Navegación secuencial">
+    <a class="btn btn--texto" href="../ej1/index.html">← Ejercicio 1</a>
+    <a class="btn btn--relleno" href="../ej3/index.html">Ejercicio 3 →</a>
+  </nav>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script>
+    const raiz = document.documentElement;
+    const snackbar = document.getElementById('snackbar');
+    let snackbarTimer;
+
+    function mostrarAviso(texto) {
+      snackbar.textContent = texto;
+      snackbar.classList.add('visible');
+      clearTimeout(snackbarTimer);
+      snackbarTimer = setTimeout(() => snackbar.classList.remove('visible'), 2600);
+    }
+
+    document.getElementById('cambiar').addEventListener('click', () => {
+      const nuevoTema = raiz.dataset.tema === 'claro' ? 'oscuro' : 'claro';
+      raiz.dataset.tema = nuevoTema;
+      mostrarAviso(`Tema cambiado a modo ${nuevoTema}`);
+    });
+
+    document.getElementById('form-contacto').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      mostrarAviso(`Formulario enviado correctamente (${nombre})`);
+    });
+
+    const inputAsunto = document.getElementById('asunto');
+    const togglePlaceholderBtn = document.getElementById('toggle-placeholder');
+    let tienePlaceholder = true;
+
+    togglePlaceholderBtn.addEventListener('click', () => {
+      tienePlaceholder = !tienePlaceholder;
+      const campoAsunto = inputAsunto.closest('.campo');
+      if (tienePlaceholder) {
+        inputAsunto.setAttribute('placeholder', ' ');
+        campoAsunto.classList.remove('campo--sin-placeholder');
+        togglePlaceholderBtn.textContent = 'Probar sin placeholder en Asunto';
+        mostrarAviso('placeholder=" " restaurado en Asunto');
+      } else {
+        inputAsunto.removeAttribute('placeholder');
+        campoAsunto.classList.add('campo--sin-placeholder');
+        if (!inputAsunto.value) {
+          inputAsunto.value = 'Consulta de prueba';
+        }
+        togglePlaceholderBtn.textContent = 'Restaurar placeholder=" " en Asunto';
+        mostrarAviso('Sin placeholder: observe cómo la etiqueta se superpone al texto');
+      }
+    });
+  </script>
+</body>
+</html>

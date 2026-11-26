@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 3 - Material Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+  </script>
+  <script type="module">
+    import '@material/web/all.js';
+    import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
+    if (typescaleStyles && typescaleStyles.styleSheet) {
+      document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+    }
+  </script>
+
+  <style>
+    :root {
+      font-family: Roboto, Arial, sans-serif;
+      --md-icon-font: 'Material Symbols Outlined';
+      /* Tema propio */
+      --md-sys-color-primary: #0e7c70;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #b2f1e8;
+      --md-sys-color-on-primary-container: #00201c;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 96px;
+      background-color: #eef6f4;
+      background-image:
+        radial-gradient(circle at 14% 12%, color-mix(in srgb, var(--md-sys-color-primary-container) 70%, transparent), transparent 44%),
+        radial-gradient(circle at 86% 84%, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent), transparent 44%),
+        radial-gradient(rgba(14, 124, 112, 0.12) 1px, transparent 1px);
+      background-size: auto, auto, 24px 24px;
+      color: #191c1b;
+      min-height: 100vh;
+    }
+
+    .barra-top {
+      max-width: 480px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .link-volver {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #ffffff;
+      color: var(--md-sys-color-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .14);
+    }
+
+    .badge-ej {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .aviso-local {
+      max-width: 480px;
+      margin: 0 auto 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #fff3cd;
+      color: #5c3c00;
+      border: 1px solid #f0d78c;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .aviso-local[hidden] {
+      display: none;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
+    }
+
+    .hero-art {
+      height: 128px;
+      background-image:
+        linear-gradient(135deg, color-mix(in srgb, var(--md-sys-color-primary) 54%, transparent), rgba(0, 32, 28, .22)),
+        url('../img/art-material-3d.svg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px 24px;
+    }
+
+    .hero-art span {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .92);
+      color: #191c1b;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .main-body {
+      padding: 24px 28px 28px;
+    }
+
+    main h1 {
+      font-family: 'Bricolage Grotesque', Roboto, sans-serif;
+      margin: 0 0 6px;
+    }
+
+    main p {
+      margin: 0 0 14px;
+      color: #3f4946;
+    }
+
+    .fila {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    md-outlined-text-field {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    md-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+    }
+
+    .panel-tema {
+      max-width: 480px;
+      margin: 20px auto 0;
+      background: #ffffff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    }
+
+    .panel-tema h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .panel-tema p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #3f4946;
+      line-height: 1.5;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #bec9c5;
+      background: #ffffff;
+      color: #191c1b;
+      font: 500 13px Roboto, Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .preset-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .nav-secuencial {
+      max-width: 480px;
+      margin: 20px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .snackbar {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: #2b3230;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .26);
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 60;
+    }
+
+    .snackbar.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <nav class="barra-top" aria-label="Navegación del ejercicio">
+    <a class="link-volver" href="../index.html">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      Menú principal
+    </a>
+    <span class="badge-ej">Ejercicio Resuelto 3 · Material Web</span>
+  </nav>
+
+  <div id="aviso-file" class="aviso-local" hidden>
+    <strong>Servidor local requerido:</strong> abrió este archivo mediante <code>file://</code>.
+    Los módulos ES de Material Web requieren un servidor HTTP local (<code>npx http-server -p 8080</code>)
+    o abrirse desde GitHub Pages.
+  </div>
+
+  <main>
+    <div class="hero-art">
+      <span>@material/web · ES Modules</span>
+    </div>
+    <div class="main-body">
+      <h1 class="md-typescale-headline-medium">Material Web</h1>
+      <p class="md-typescale-body-large">Componentes oficiales con un tema propio.</p>
+
+      <md-outlined-text-field id="campo-nombre" label="Nombre"></md-outlined-text-field>
+      <md-outlined-text-field id="campo-correo" label="Correo" type="email"></md-outlined-text-field>
+
+      <div class="fila">
+        <md-filled-button id="btn-aceptar">Aceptar</md-filled-button>
+        <md-outlined-button id="btn-cancelar">Cancelar</md-outlined-button>
+        <md-text-button id="btn-info">Más info</md-text-button>
+      </div>
+
+      <div class="fila">
+        <label class="switch-label">
+          <md-switch id="sw-notif"></md-switch>
+          <span>Notificaciones</span>
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <section class="panel-tema" aria-label="Prueba de variables --md-sys-color-*">
+    <h2>Personalización con tokens <code>--md-sys-color-*</code> (Paso 4.3)</h2>
+    <p>
+      Prueba cambiar el color primario de los Web Components de Material Web en tiempo real:
+    </p>
+    <div class="presets">
+      <button
+        class="preset-btn"
+        type="button"
+        aria-pressed="true"
+        data-primary="#0e7c70"
+        data-on-primary="#ffffff"
+        data-container="#b2f1e8"
+        data-on-container="#00201c"
+      >
+        <span class="preset-dot" style="background:#0e7c70"></span>
+        Verde Azulado (#0e7c70)
+      </button>
+      <button
+        class="preset-btn"
+        type="button"
+        aria-pressed="false"
+        data-primary="#6750a4"
+        data-on-primary="#ffffff"
+        data-container="#eaddff"
+        data-on-container="#21005d"
+      >
+        <span class="preset-dot" style="background:#6750a4"></span>
+        Morado M3 (#6750a4)
+      </button>
+      <button
+        class="preset-btn"
+        type="button"
+        aria-pressed="false"
+        data-primary="#0061a4"
+        data-on-primary="#ffffff"
+        data-container="#d1e4ff"
+        data-on-container="#001d36"
+      >
+        <span class="preset-dot" style="background:#0061a4"></span>
+        Azul Océano (#0061a4)
+      </button>
+    </div>
+  </section>
+
+  <nav class="nav-secuencial" aria-label="Navegación secuencial">
+    <a class="link-volver" href="../ej2/index.html">← Ejercicio 2</a>
+    <a class="link-volver" href="../propuesto1/index.html">Propuesto 1 →</a>
+  </nav>
+
+  <md-fab id="fab-agregar" aria-label="Agregar">
+    <md-icon slot="icon">add</md-icon>
+  </md-fab>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('aviso-file').hidden = false;
+    }
+
+    const snackbar = document.getElementById('snackbar');
+    let timer;
+
+    function avisar(msg) {
+      snackbar.textContent = msg;
+      snackbar.classList.add('visible');
+      clearTimeout(timer);
+      timer = setTimeout(() => snackbar.classList.remove('visible'), 2500);
+    }
+
+    document.getElementById('btn-aceptar').addEventListener('click', () => {
+      const nombre = document.getElementById('campo-nombre').value?.trim() || 'invitado';
+      avisar(`Datos aceptados para ${nombre}`);
+    });
+
+    document.getElementById('btn-cancelar').addEventListener('click', () => {
+      document.getElementById('campo-nombre').value = '';
+      document.getElementById('campo-correo').value = '';
+      avisar('Campos limpiados');
+    });
+
+    document.getElementById('btn-info').addEventListener('click', () => {
+      avisar('Componentes cargados desde @material/web vía importmap');
+    });
+
+    document.getElementById('sw-notif').addEventListener('change', (e) => {
+      avisar(e.target.selected ? 'Notificaciones activadas' : 'Notificaciones desactivadas');
+    });
+
+    document.getElementById('fab-agregar').addEventListener('click', () => {
+      avisar('FAB Material Web pulsado');
+    });
+
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = document.documentElement.style;
+        s.setProperty('--md-sys-color-primary', btn.dataset.primary);
+        s.setProperty('--md-sys-color-on-primary', btn.dataset.onPrimary);
+        s.setProperty('--md-sys-color-primary-container', btn.dataset.container);
+        s.setProperty('--md-sys-color-on-primary-container', btn.dataset.onContainer);
+
+        presetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        avisar(`Tema Material Web actualizado a ${btn.dataset.primary}`);
+      });
+    });
+  </script>
+</body>
+</html>

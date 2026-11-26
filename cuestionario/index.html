@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuestionario y Referencias — Sesión 16 Material Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <div class="top-bar__brand">
+        <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
+        <h1>Sección 4 · Cuestionario y Referencias</h1>
+      </div>
+      <a class="back-link" href="../index.html">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span>Menú</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-card">
+      <h2>Cuestionario Resuelto — Sesión 16: Material Design</h2>
+      <p>
+        Respuestas justificadas a las cinco preguntas de la guía de práctica y referencias
+        bibliográficas oficiales del curso.
+      </p>
+    </section>
+
+    <!-- Pregunta 1 -->
+    <article class="qa-card">
+      <span class="qa-badge">Pregunta 1</span>
+      <h3>¿Qué es Material Design, quién lo creó y qué diferencia hay entre un sistema de diseño y una biblioteca de componentes?</h3>
+      <p>
+        <strong>Material Design</strong> es un sistema de diseño creado por <strong>Google</strong> y
+        presentado en 2014 (cuya versión actual es Material Design 3 o Material 3) con el fin de
+        unificar la apariencia, jerarquía visual y comportamiento de las aplicaciones en web,
+        Android y escritorio.
+      </p>
+      <p>
+        La diferencia clave radica en el nivel de abstracción:
+      </p>
+      <ul>
+        <li>
+          <strong>Sistema de diseño:</strong> es el conjunto de principios, reglas y guías de
+          color, tipografía, elevación, formas, movimiento y accesibilidad (no está atado a un único
+          código).
+        </li>
+        <li>
+          <strong>Biblioteca de componentes:</strong> es una implementación técnica concreta en
+          código que materializa esas guías mediante piezas reutilizables listas para usar, como
+          <em>Material Web</em>, <em>Angular Material</em>, <em>MUI</em> (React) o <em>Materialize</em>.
+        </li>
+      </ul>
+    </article>
+
+    <!-- Pregunta 2 -->
+    <article class="qa-card">
+      <span class="qa-badge">Pregunta 2</span>
+      <h3>Explique la metáfora de capas de papel y cómo se expresa la elevación en CSS. Escriba un ejemplo con <code>box-shadow</code>.</h3>
+      <p>
+        La <strong>metáfora de capas de papel</strong> plantea que la interfaz se comporta como
+        láminas de papel digital que tienen grosor, se apilan sobre una superficie base y proyectan
+        sombras según la altura a la que se encuentran. Cuanto mayor es la elevación (del nivel 0 al
+        5), más importante o prioritaria es la capa (por ejemplo, un diálogo o un FAB por encima de
+        una tarjeta), comunicando jerarquía y relación espacial.
+      </p>
+      <p>
+        En CSS, la elevación se representa principalmente con la propiedad <code>box-shadow</code>
+        (combinando una sombra clave cercana y una ambiental más difusa) almacenada en variables:
+      </p>
+      <pre class="code-block">:root {
+  --elev-1: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px 1px rgba(0, 0, 0, .15);
+  --elev-3: 0 4px 8px 3px rgba(0, 0, 0, .15), 0 1px 3px rgba(0, 0, 0, .3);
+}
+.tarjeta { box-shadow: var(--elev-1); transition: box-shadow .2s ease; }
+.tarjeta:hover { box-shadow: var(--elev-3); }</pre>
+      <div class="demo-strip" aria-label="Demostración de elevación CSS">
+        <div class="elev-box" style="box-shadow: var(--elev-1);">Elevación 1 (Tarjeta en reposo)</div>
+        <div class="elev-box" style="box-shadow: var(--elev-2);">Elevación 2 (Barra / Hover leve)</div>
+        <div class="elev-box" style="box-shadow: var(--elev-3);">Elevación 3 (FAB / Tarjeta activa)</div>
+      </div>
+    </article>
+
+    <!-- Pregunta 3 -->
+    <article class="qa-card">
+      <span class="qa-badge">Pregunta 3</span>
+      <h3>Describa los roles de color <code>primary</code>, <code>on-primary</code>, <code>surface</code> y <code>on-surface</code>. ¿Por qué es útil definirlos como variables CSS?</h3>
+      <ul>
+        <li><code>primary</code>: color principal de marca usado en las acciones de mayor énfasis (botones filled, barra superior o foco activo).</li>
+        <li><code>on-primary</code>: color destinado al texto e íconos que se colocan directamente encima de <code>primary</code>, garantizando contraste suficiente.</li>
+        <li><code>surface</code>: color de fondo base de la aplicación, tarjetas, hojas y contenedores principales.</li>
+        <li><code>on-surface</code>: color para el texto principal, títulos e íconos situados encima de <code>surface</code>.</li>
+      </ul>
+      <p style="margin-top: 12px;">
+        Definirlos como <strong>variables CSS</strong> centraliza la paleta en un único bloque
+        (<code>:root</code>). Esto permite cambiar todo el tema de la aplicación o implementar modo
+        claro y modo oscuro modificando solo los valores de las variables sin reescribir reglas
+        individuales ni duplicar selectores.
+      </p>
+      <div class="demo-strip" aria-label="Muestras de roles de color">
+        <span class="role-chip" style="background: var(--md-primary); color: var(--md-on-primary);">primary + on-primary</span>
+        <span class="role-chip" style="background: var(--md-primary-container); color: var(--md-on-primary-container);">primary-container</span>
+        <span class="role-chip" style="background: var(--md-surface-card); color: var(--md-on-surface);">surface + on-surface</span>
+      </div>
+    </article>
+
+    <!-- Pregunta 4 -->
+    <article class="qa-card">
+      <span class="qa-badge">Pregunta 4</span>
+      <h3>Diferencie los botones <code>filled</code>, <code>outlined</code> y <code>text</code>, y mencione cuándo conviene usar cada uno. ¿Qué es un FAB?</h3>
+      <ul>
+        <li>
+          <strong>Filled (relleno):</strong> tiene fondo sólido con el color primario; posee el
+          máximo énfasis visual y se reserva para la <strong>acción principal</strong> de la vista
+          (ej. <em>Enviar</em>, <em>Guardar</em>, <em>Crear cuenta</em>).
+        </li>
+        <li>
+          <strong>Outlined (contorno):</strong> fondo transparente y borde visible; ofrece énfasis
+          medio para <strong>acciones secundarias importantes</strong> (ej. <em>Cancelar</em>,
+          <em>Limpiar</em>, <em>Exportar</em>).
+        </li>
+        <li>
+          <strong>Text (texto):</strong> sin fondo ni borde en reposo; ofrece el menor énfasis y se
+          usa para <strong>acciones terciarias o enlaces discretos</strong> (ej. <em>Más info</em>,
+          <em>Omitir</em>).
+        </li>
+      </ul>
+      <p style="margin-top: 12px;">
+        Un <strong>FAB (Floating Action Button / Botón de Acción Flotante)</strong> es un botón
+        elevado que permanece fijo sobre el contenido (habitualmente en la esquina inferior derecha)
+        para representar la acción primaria más frecuente de toda la pantalla (como agregar o crear),
+        con esquinas redondeadas de 16 px en Material 3 y un ícono claro.
+      </p>
+      <div class="demo-strip" aria-label="Demostración de jerarquía de botones y FAB">
+        <button type="button" class="btn btn--filled">Filled (Principal)</button>
+        <button type="button" class="btn btn--outlined">Outlined (Secundario)</button>
+        <button type="button" class="btn btn--text">Text (Terciario)</button>
+        <div class="mini-fab" title="FAB">
+          <span class="material-symbols-outlined" aria-hidden="true">add</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Pregunta 5 -->
+    <article class="qa-card">
+      <span class="qa-badge">Pregunta 5</span>
+      <h3>Mencione tres ventajas y dos limitaciones de Material Design, y dos formas de implementarlo en una página web.</h3>
+      <p><strong>Tres ventajas:</strong></p>
+      <ul>
+        <li><strong>Consistencia y familiaridad:</strong> los usuarios reconocen rápidamente patrones, botones y navegación.</li>
+        <li><strong>Accesibilidad y usabilidad probadas:</strong> contempla áreas táctiles amplias (~48 px) y contrastes legibles.</li>
+        <li><strong>Temas personalizables y documentación completa:</strong> permite adaptar color, tipografía y formas siguiendo guías detalladas.</li>
+      </ul>
+      <p style="margin-top: 12px;"><strong>Dos limitaciones:</strong></p>
+      <ul>
+        <li><strong>Identidad visual muy reconocible de Google</strong> si no se personalizan los tokens de tema.</li>
+        <li><strong>Peso adicional o mayor tiempo de desarrollo:</strong> usar bibliotecas añade código, mientras replicarlo con CSS propio requiere más trabajo manual.</li>
+      </ul>
+      <p style="margin-top: 12px;"><strong>Dos formas de implementarlo en la web:</strong></p>
+      <ul>
+        <li><strong>Con CSS propio:</strong> aplicando variables de color, escala tipográfica Roboto, <code>box-shadow</code> e íconos Material Symbols (ejercicios 1 y 2).</li>
+        <li><strong>Con bibliotecas o Web Components oficiales:</strong> utilizando etiquetas como <code>&lt;md-filled-button&gt;</code> de <em>Material Web</em>, <em>MUI</em>, <em>Angular Material</em> o <em>Materialize</em> (ejercicio 3 y propuesto 4).</li>
+      </ul>
+    </article>
+
+    <!-- Sección 5: Referencias -->
+    <section class="qa-card" aria-labelledby="refs-title">
+      <span class="qa-badge">Sección 5</span>
+      <h3 id="refs-title">Referencias Bibliográficas y Documentación</h3>
+      <ul class="refs-list">
+        <li>Recio García, T. <em>HTML5, CSS3 y JQuery</em>. Editorial RA-MA.</li>
+        <li>Orós Cabello, J. C. <em>Diseño de páginas Web con XHTML, JavaScript y CSS</em>. Editorial RA-MA.</li>
+        <li>
+          Material Design 3 — Documentación oficial:
+          <a href="https://m3.material.io" target="_blank" rel="noopener noreferrer">m3.material.io</a>
+        </li>
+        <li>
+          Material Web — Repositorio y guía:
+          <a href="https://github.com/material-components/material-web" target="_blank" rel="noopener noreferrer">github.com/material-components/material-web</a>
+        </li>
+        <li>
+          Google Fonts — Roboto y Material Symbols:
+          <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">fonts.google.com</a>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegación secuencial">
+      <a class="btn btn--outlined" href="../propuesto4/index.html">← Propuesto 4</a>
+      <a class="btn btn--filled" href="../index.html">Volver al menú principal</a>
+    </nav>
+  </main>
+</body>
+</html>

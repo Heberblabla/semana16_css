@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eaf4f0"/>
+      <stop offset="50%" stop-color="#d2e8e2"/>
+      <stop offset="100%" stop-color="#dce9fa"/>
+    </linearGradient>
+
+    <radialGradient id="glowTeal" cx="25%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowBlue" cx="80%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="emeraldBlock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="55%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#004d3d"/>
+    </linearGradient>
+
+    <linearGradient id="sapphireCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+
+    <linearGradient id="creamBlock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#f3e9d8"/>
+    </linearGradient>
+
+    <linearGradient id="tealCapsule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="50%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+
+    <radialGradient id="glassSphere" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="32%" stop-color="#99f6e4" stop-opacity="0.72"/>
+      <stop offset="72%" stop-color="#0d9488" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.35"/>
+    </radialGradient>
+
+    <radialGradient id="sapphireSphere" cx="32%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#bfdbfe" stop-opacity="0.82"/>
+      <stop offset="78%" stop-color="#2563eb" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.88"/>
+    </radialGradient>
+
+    <filter id="shadowSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#0f2924" flood-opacity="0.22"/>
+    </filter>
+
+    <filter id="shadowSharp" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0b1f1c" flood-opacity="0.18"/>
+    </filter>
+
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.045"/>
+      </feComponentTransfer>
+    </filter>
+
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.5" fill="#0f766e" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <!-- Fondo con degradado y textura de puntos -->
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect width="1600" height="900" fill="url(#glowTeal)"/>
+  <rect width="1600" height="900" fill="url(#glowBlue)"/>
+  <rect width="1600" height="900" fill="url(#dotGrid)"/>
+
+  <!-- Anillo geométrico de fondo -->
+  <circle cx="1180" cy="240" r="210" fill="none" stroke="#0d9488" stroke-opacity="0.18" stroke-width="28"/>
+  <circle cx="380" cy="670" r="165" fill="none" stroke="#2563eb" stroke-opacity="0.16" stroke-width="22"/>
+
+  <!-- Bloque crema cálido apilado (capa base) -->
+  <g transform="translate(240 180) rotate(-8)" filter="url(#shadowSoft)">
+    <rect width="460" height="360" rx="64" fill="url(#creamBlock)"/>
+    <rect x="3" y="3" width="454" height="354" rx="61" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2"/>
+  </g>
+
+  <!-- Squircle esmeralda principal -->
+  <g transform="translate(530 140) rotate(6)" filter="url(#shadowSoft)">
+    <rect width="440" height="440" rx="96" fill="url(#emeraldBlock)"/>
+    <rect x="4" y="4" width="432" height="432" rx="92" fill="none" stroke="#a7f3d0" stroke-opacity="0.4" stroke-width="2"/>
+    <circle cx="130" cy="130" r="56" fill="#34d399" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Bloque zafiro superpuesto -->
+  <g transform="translate(880 350) rotate(-11)" filter="url(#shadowSoft)">
+    <rect width="380" height="320" rx="72" fill="url(#sapphireCard)"/>
+    <rect x="3" y="3" width="374" height="314" rx="69" fill="none" stroke="#bfdbfe" stroke-opacity="0.45" stroke-width="2"/>
+  </g>
+
+  <!-- Cápsula flotante inclinada -->
+  <g transform="translate(360 510) rotate(-16)" filter="url(#shadowSharp)">
+    <rect width="470" height="128" rx="64" fill="url(#tealCapsule)"/>
+    <rect x="6" y="6" width="458" height="116" rx="58" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+  </g>
+
+  <!-- Esfera de vidrio esmerilado turquesa -->
+  <g filter="url(#shadowSoft)">
+    <circle cx="1020" cy="270" r="145" fill="url(#glassSphere)"/>
+    <circle cx="1020" cy="270" r="144" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.5"/>
+    <ellipse cx="972" cy="212" rx="46" ry="22" transform="rotate(-28 972 212)" fill="#ffffff" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Esfera zafiro frontal -->
+  <g filter="url(#shadowSharp)">
+    <circle cx="520" cy="370" r="88" fill="url(#sapphireSphere)"/>
+    <ellipse cx="492" cy="336" rx="26" ry="13" transform="rotate(-25 492 336)" fill="#ffffff" fill-opacity="0.65"/>
+  </g>
+
+  <!-- Tarjeta flotante translúcida inferior derecha -->
+  <g transform="translate(790 540) rotate(5)" filter="url(#shadowSharp)">
+    <rect width="290" height="140" rx="34" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="1.5" y="1.5" width="287" height="137" rx="32.5" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2"/>
+    <circle cx="64" cy="70" r="24" fill="#0d9488" fill-opacity="0.85"/>
+    <rect x="108" y="50" width="136" height="16" rx="8" fill="#0f766e" fill-opacity="0.28"/>
+    <rect x="108" y="78" width="94" height="12" rx="6" fill="#0f766e" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Pequeñas cápsulas crema decorativas -->
+  <g transform="translate(1240 490) rotate(22)" filter="url(#shadowSharp)">
+    <rect width="170" height="72" rx="36" fill="url(#creamBlock)"/>
+  </g>
+
+  <!-- Textura sutil de grano sobre toda la composición -->
+  <rect width="1600" height="900" filter="url(#grain)" pointer-events="none"/>
+</svg>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesto 3 - Tema Claro/Oscuro, Comparativa y Contraste</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <div class="top-bar__brand">
+        <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+        <h1>Propuesto 3 · Claro / Oscuro</h1>
+      </div>
+
+      <div class="top-bar__controls">
+        <label class="m3-switch-wrap" for="theme-switch">
+          <span id="theme-label">Tema Claro</span>
+          <button
+            id="theme-switch"
+            class="m3-switch"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Alternar tema claro y oscuro"
+          >
+            <span class="m3-switch__thumb"></span>
+          </button>
+        </label>
+
+        <a class="back-link" href="../index.html">
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
+          <span>Menú</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Interfaz reutilizada del Propuesto 2 con switch por variables CSS -->
+    <section aria-labelledby="live-title">
+      <div class="section-head">
+        <h2 id="live-title">Interfaz Reutilizada con Cambio Único por Variables CSS</h2>
+        <p>
+          Al activar el interruptor de la barra superior (o el botón flotante), toda la pantalla
+          cambia entre <code>[data-theme="light"]</code> y <code>[data-theme="dark"]</code> sin
+          duplicar reglas CSS.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card__thumb" style="--thumb: url('../img/art-layers.jpg');"></div>
+          <div class="card__icon" aria-hidden="true">
+            <span class="material-symbols-outlined">palette</span>
+          </div>
+          <h3>Roles de Color</h3>
+          <p>En modo oscuro el tono primario se aclara para mantener legibilidad sobre fondos oscuros.</p>
+          <button type="button" class="btn btn--tonal">Explorar rol</button>
+        </article>
+
+        <article class="card">
+          <div class="card__thumb" style="--thumb: url('../img/bg-menu.jpg');"></div>
+          <div class="card__icon" aria-hidden="true">
+            <span class="material-symbols-outlined">layers</span>
+          </div>
+          <h3>Superficies Tonales</h3>
+          <p>Las tarjetas pasan de blanco puro a gris elevado (#2B2930) para distinguirse del fondo.</p>
+          <button type="button" class="btn btn--tonal">Ver niveles</button>
+        </article>
+
+        <article class="card">
+          <div class="card__thumb" style="--thumb: url('../img/art-contact.jpg');"></div>
+          <div class="card__icon" aria-hidden="true">
+            <span class="material-symbols-outlined">visibility</span>
+          </div>
+          <h3>Contraste Accesible</h3>
+          <p>Los pares <code>on-surface</code> y <code>on-primary</code> conservan ratios ≥ AA/AAA.</p>
+          <button type="button" class="btn btn--tonal">Validar WCAG</button>
+        </article>
+
+        <article class="card">
+          <div class="card__thumb" style="--thumb: url('../img/art-material-3d.svg');"></div>
+          <div class="card__icon" aria-hidden="true">
+            <span class="material-symbols-outlined">tune</span>
+          </div>
+          <h3>Mantenimiento Único</h3>
+          <p>Todas las tarjetas y botones leen las mismas variables semánticas desde <code>:root</code>.</p>
+          <button type="button" class="btn btn--tonal">Ver tokens</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comparativa visual lado a lado -->
+    <section class="panel" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">Comparativa Visual: Versión Clara vs. Versión Oscura</h2>
+        <p>
+          Capturas vivas en paralelo con exactamente la misma estructura HTML y distintos valores
+          de variables CSS por contenedor:
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="snapshot" data-theme="light">
+          <span class="snapshot__label">
+            <span class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+            Versión Tema Claro
+          </span>
+          <div class="snapshot__bar">
+            <span>Barra superior</span>
+            <span>#F3EDF7</span>
+          </div>
+          <div class="snapshot__card">
+            <h4>Tarjeta en Tema Claro</h4>
+            <p>Texto principal #1D1B20 sobre blanco #FFFFFF con contorno sutil #CAC4D0.</p>
+            <div class="snapshot__actions">
+              <button type="button" class="btn btn--filled">Principal</button>
+              <button type="button" class="btn btn--outlined">Secundario</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="snapshot" data-theme="dark">
+          <span class="snapshot__label">
+            <span class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+            Versión Tema Oscuro
+          </span>
+          <div class="snapshot__bar">
+            <span>Barra superior</span>
+            <span>#211F26</span>
+          </div>
+          <div class="snapshot__card">
+            <h4>Tarjeta en Tema Oscuro</h4>
+            <p>Texto principal #E6E0E9 sobre tarjeta #2B2930 y fondo general #141218.</p>
+            <div class="snapshot__actions">
+              <button type="button" class="btn btn--filled">Principal</button>
+              <button type="button" class="btn btn--outlined">Secundario</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de qué cambió en cada rol de color -->
+    <section class="panel" aria-labelledby="roles-table-title">
+      <div class="section-head">
+        <h2 id="roles-table-title">Qué cambió en cada rol de color</h2>
+        <p>Resumen token por token entre el tema claro y el tema oscuro de Material Design 3:</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable CSS / Rol</th>
+              <th>Tema Claro</th>
+              <th>Tema Oscuro</th>
+              <th>Justificación del cambio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--md-primary</code></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#6750a4"></span><code>#6750A4</code></span></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#d0bcff"></span><code>#D0BCFF</code></span></td>
+              <td>En modo oscuro se aclara y desatura para evitar vibración visual y mantener contraste sobre fondos oscuros.</td>
+            </tr>
+            <tr>
+              <td><code>--md-on-primary</code></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#ffffff"></span><code>#FFFFFF</code></span></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#381e72"></span><code>#381E72</code></span></td>
+              <td>Al aclararse el fondo primario (#D0BCFF), el texto encima pasa de blanco a morado oscuro para preservar contraste AAA.</td>
+            </tr>
+            <tr>
+              <td><code>--md-primary-container</code></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#eaddff"></span><code>#EADDFF</code></span></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#4f378b"></span><code>#4F378B</code></span></td>
+              <td>Los contenedores reducen su luminancia para integrarse armónicamente con superficies oscuras.</td>
+            </tr>
+            <tr>
+              <td><code>--md-surface</code></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#fef7ff"></span><code>#FEF7FF</code></span></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#141218"></span><code>#141218</code></span></td>
+              <td>Base oscura gris-violeta muy profunda (no negro puro #000) para reducir el deslumbramiento.</td>
+            </tr>
+            <tr>
+              <td><code>--md-surface-card</code></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#ffffff"></span><code>#FFFFFF</code></span></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#2b2930"></span><code>#2B2930</code></span></td>
+              <td>En Material 3 oscuro, las tarjetas elevadas ganan claridad superficial respecto al fondo.</td>
+            </tr>
+            <tr>
+              <td><code>--md-on-surface</code></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#1d1b20"></span><code>#1D1B20</code></span></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#e6e0e9"></span><code>#E6E0E9</code></span></td>
+              <td>Se invierte la polaridad del texto principal a blanco suavizado (#E6E0E9) para lectura cómoda.</td>
+            </tr>
+            <tr>
+              <td><code>--md-on-surface-variant</code></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#49454f"></span><code>#49454F</code></span></td>
+              <td><span class="swatch-cell"><span class="swatch-box" style="background:#cac4d0"></span><code>#CAC4D0</code></span></td>
+              <td>Texto secundario e íconos con contraste superior a 7:1 sobre contenedores oscuros.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Verificación de contraste WCAG 2.1 -->
+    <section class="panel" aria-labelledby="wcag-title">
+      <div class="section-head">
+        <h2 id="wcag-title">Verificación de Contraste del Texto (WCAG 2.1)</h2>
+        <p>
+          Ratios calculados aplicando la fórmula oficial de luminancia relativa
+          <code>(L1 + 0.05) / (L2 + 0.05)</code> para texto normal (AA ≥ 4.5:1, AAA ≥ 7.0:1):
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Par Texto / Fondo</th>
+              <th>Hex (Claro)</th>
+              <th>Ratio Claro</th>
+              <th>Hex (Oscuro)</th>
+              <th>Ratio Oscuro</th>
+            </tr>
+          </thead>
+          <tbody id="wcag-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="tool-note">
+        <strong>Herramientas de verificación recomendadas:</strong> Chrome DevTools
+        (<em>Inspect → Color Picker → Contrast ratio</em> y panel <em>CSS Overview</em>) y
+        <strong>WebAIM Contrast Checker</strong>. Todos los pares anteriores superan el nivel
+        <strong>WCAG AA (4.5:1)</strong> y la mayoría alcanza <strong>WCAG AAA (≥ 7.0:1)</strong>.
+      </div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegación secuencial">
+      <a class="btn btn--outlined" href="../propuesto2/index.html">← Propuesto 2</a>
+      <a class="btn btn--filled" href="../propuesto4/index.html">Siguiente: Propuesto 4 →</a>
+    </nav>
+  </main>
+
+  <button id="fab-toggle" class="fab" type="button" aria-label="Alternar tema rápido" title="Cambiar tema">
+    <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>

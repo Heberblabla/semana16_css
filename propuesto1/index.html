@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesto 1 - Página de Contacto Material</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-app-bar">
+    <div class="top-app-bar__inner">
+      <div class="top-app-bar__brand">
+        <span class="material-symbols-outlined" aria-hidden="true">contact_mail</span>
+        <h1>Contacto · Material Design</h1>
+      </div>
+      <a class="top-app-bar__back" href="../index.html">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span>Menú principal</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="contact-card" aria-labelledby="contacto-titulo">
+      <aside class="contact-aside">
+        <div>
+          <span class="aside-pill">Propuesto 1 · CSS propio</span>
+          <h2 id="contacto-titulo">Hablemos sobre tu proyecto web</h2>
+          <p>
+            Página de contacto construida con variables de tema para roles de color,
+            escala de elevación del 0 al 5, etiquetas flotantes y cuatro jerarquías
+            de botones Material 3.
+          </p>
+        </div>
+
+        <div class="aside-details">
+          <div class="detail-row">
+            <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            <div>
+              <strong>Curso UTP</strong>
+              <span>Hojas de Estilo en Cascada Avanzado (Sesión 16)</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+            <div>
+              <strong>Correo académico</strong>
+              <span id="correo-destino">contacto.material@utp.edu.pe</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+            <div>
+              <strong>Horario de atención</strong>
+              <span>Lunes a Viernes · 08:00 – 18:00</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="contact-form-panel">
+        <h3>Envía tu consulta</h3>
+        <p class="form-subtitle">Completa los campos; las etiquetas flotan al enfocar o escribir.</p>
+
+        <form id="contact-form" novalidate>
+          <div class="field-row">
+            <div class="campo" id="wrap-nombre">
+              <input type="text" id="nombre" placeholder=" " required minlength="2">
+              <label for="nombre">Nombre completo *</label>
+              <div class="field-foot">
+                <span class="field-error" id="err-nombre"></span>
+              </div>
+            </div>
+
+            <div class="campo" id="wrap-correo">
+              <input type="email" id="correo" placeholder=" " required>
+              <label for="correo">Correo electrónico *</label>
+              <div class="field-foot">
+                <span class="field-error" id="err-correo"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="campo" id="wrap-asunto">
+            <input type="text" id="asunto" placeholder=" ">
+            <label for="asunto">Asunto (opcional)</label>
+          </div>
+
+          <div class="campo" id="wrap-mensaje">
+            <textarea id="mensaje" rows="4" placeholder=" " maxlength="300" required></textarea>
+            <label for="mensaje">Mensaje *</label>
+            <div class="field-foot">
+              <span class="field-error" id="err-mensaje"></span>
+              <span id="char-count">0 / 300</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--text" id="btn-ayuda">Ayuda</button>
+            <button type="button" class="btn btn--outlined" id="btn-limpiar">Limpiar</button>
+            <button type="button" class="btn btn--tonal" id="btn-copiar">
+              <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+              Copiar correo
+            </button>
+            <button type="submit" class="btn btn--filled">
+              <span class="material-symbols-outlined" aria-hidden="true">send</span>
+              Enviar mensaje
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="tokens-section" aria-label="Tokens de color y elevación utilizados">
+      <h2>Variables de Tema y Escala de Elevación Aplicadas</h2>
+      <p>
+        Roles de color definidos en <code>:root</code> y niveles de elevación completos
+        de <code>--elev-0</code> a <code>--elev-5</code>:
+      </p>
+
+      <div class="tokens-grid">
+        <div class="color-token" style="background: var(--md-primary); color: var(--md-on-primary);">
+          <strong>Primary / On-Primary</strong>
+          <code>--md-primary: #3949ab</code>
+        </div>
+        <div class="color-token" style="background: var(--md-primary-container); color: var(--md-on-primary-container);">
+          <strong>Primary Container</strong>
+          <code>--md-primary-container: #dfe0ff</code>
+        </div>
+        <div class="color-token" style="background: var(--md-secondary-container); color: var(--md-on-secondary-container);">
+          <strong>Secondary Container</strong>
+          <code>--md-secondary-container: #e1e0f9</code>
+        </div>
+        <div class="color-token" style="background: var(--md-surface); color: var(--md-on-surface);">
+          <strong>Surface / On-Surface</strong>
+          <code>--md-surface: #fbf8ff</code>
+        </div>
+        <div class="color-token" style="background: var(--md-surface-container); color: var(--md-on-surface-variant);">
+          <strong>Surface Container</strong>
+          <code>--md-surface-container: #efedf8</code>
+        </div>
+        <div class="color-token" style="background: var(--md-error); color: #ffffff;">
+          <strong>Error</strong>
+          <code>--md-error: #ba1a1a</code>
+        </div>
+      </div>
+
+      <div class="elev-grid">
+        <div class="elev-sample" style="box-shadow: var(--elev-0);">Nivel 0<code>--elev-0</code></div>
+        <div class="elev-sample" style="box-shadow: var(--elev-1);">Nivel 1<code>--elev-1</code></div>
+        <div class="elev-sample" style="box-shadow: var(--elev-2);">Nivel 2<code>--elev-2</code></div>
+        <div class="elev-sample" style="box-shadow: var(--elev-3);">Nivel 3<code>--elev-3</code></div>
+        <div class="elev-sample" style="box-shadow: var(--elev-4);">Nivel 4<code>--elev-4</code></div>
+        <div class="elev-sample" style="box-shadow: var(--elev-5);">Nivel 5<code>--elev-5</code></div>
+      </div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegación secuencial">
+      <a class="btn btn--outlined" href="../ej3/index.html">← Ejercicio 3</a>
+      <a class="btn btn--filled" href="../propuesto2/index.html">Siguiente: Propuesto 2 →</a>
+    </nav>
+  </main>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const nombre = document.getElementById('nombre');
+    const correo = document.getElementById('correo');
+    const mensaje = document.getElementById('mensaje');
+    const charCount = document.getElementById('char-count');
+    const snackbar = document.getElementById('snackbar');
+    let snackTimer;
+
+    function showSnackbar(text) {
+      snackbar.textContent = text;
+      snackbar.classList.add('visible');
+      clearTimeout(snackTimer);
+      snackTimer = setTimeout(() => snackbar.classList.remove('visible'), 2800);
+    }
+
+    function setError(wrapperId, errId, msg) {
+      const wrap = document.getElementById(wrapperId);
+      const err = document.getElementById(errId);
+      wrap.classList.toggle('is-invalid', Boolean(msg));
+      err.textContent = msg;
+    }
+
+    mensaje.addEventListener('input', () => {
+      charCount.textContent = `${mensaje.value.length} / 300`;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      if (nombre.value.trim().length < 2) {
+        setError('wrap-nombre', 'err-nombre', 'Ingresa tu nombre completo');
+        valid = false;
+      } else {
+        setError('wrap-nombre', 'err-nombre', '');
+      }
+
+      if (!correo.validity.valid || !correo.value.trim()) {
+        setError('wrap-correo', 'err-correo', 'Ingresa un correo válido');
+        valid = false;
+      } else {
+        setError('wrap-correo', 'err-correo', '');
+      }
+
+      if (mensaje.value.trim().length < 5) {
+        setError('wrap-mensaje', 'err-mensaje', 'Escribe al menos 5 caracteres');
+        valid = false;
+      } else {
+        setError('wrap-mensaje', 'err-mensaje', '');
+      }
+
+      if (valid) {
+        showSnackbar(`Mensaje de ${nombre.value.trim()} enviado con éxito`);
+        form.reset();
+        charCount.textContent = '0 / 300';
+      } else {
+        showSnackbar('Revisa los campos marcados en rojo');
+      }
+    });
+
+    document.getElementById('btn-limpiar').addEventListener('click', () => {
+      form.reset();
+      charCount.textContent = '0 / 300';
+      setError('wrap-nombre', 'err-nombre', '');
+      setError('wrap-correo', 'err-correo', '');
+      setError('wrap-mensaje', 'err-mensaje', '');
+      showSnackbar('Formulario limpiado');
+    });
+
+    document.getElementById('btn-copiar').addEventListener('click', async () => {
+      const email = document.getElementById('correo-destino').textContent;
+      try {
+        await navigator.clipboard.writeText(email);
+        showSnackbar(`Correo copiado: ${email}`);
+      } catch {
+        showSnackbar(`Correo: ${email}`);
+      }
+    });
+
+    document.getElementById('btn-ayuda').addEventListener('click', () => {
+      showSnackbar('Los campos usan placeholder=" " y :not(:placeholder-shown) + label');
+    });
+  </script>
+</body>
+</html>

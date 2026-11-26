@@ -1,0 +1,403 @@
+/* ==========================================================================
+   Menú Principal Llamativo — Sesión 16 Material Design
+   Tipografía expresiva, fondo editorial con textura, vidrio y zoom en arte
+   ========================================================================== */
+
+:root {
+  --bg-deep: #0e0b16;
+  --text-main: #f8f5ff;
+  --text-soft: #cdc4e2;
+  --glass-bg: rgba(24, 19, 38, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-hover: rgba(255, 255, 255, 0.42);
+  --radius-card: 22px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(217, 70, 239, 0.24), transparent 44%),
+    radial-gradient(circle at 84% 18%, rgba(45, 212, 191, 0.2), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(99, 102, 241, 0.22), transparent 48%),
+    linear-gradient(180deg, rgba(12, 9, 20, 0.56) 0%, rgba(12, 9, 20, 0.84) 100%),
+    url('../img/bg-menu.jpg');
+  background-size: auto, auto, auto, auto, cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Textura sutil de puntos y grano fino sobre el fondo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 26px 26px, 220px 220px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid #f0abfc;
+  outline-offset: 3px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+/* Contenedor principal centrado */
+.menu-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 52px 22px 72px;
+}
+
+/* Encabezado sencillo y llamativo */
+.menu-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 46px;
+}
+
+.menu-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #f3e8ff;
+  margin-bottom: 18px;
+}
+
+.menu-eyebrow .material-symbols-outlined {
+  font-size: 17px;
+  color: #5eead4;
+}
+
+.menu-title {
+  margin: 0 0 12px;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -1.8px;
+  background: linear-gradient(125deg, #ffffff 15%, #e9d5ff 52%, #7dd3fc 84%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.menu-subtitle {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 19px);
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+/* Secciones de botones */
+.menu-group {
+  margin-top: 34px;
+}
+
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e9d5ff;
+}
+
+.group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.24), transparent);
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.buttons-grid--wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Botón-tarjeta interactivo */
+.menu-btn {
+  --accent: #c084fc;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition:
+    transform 0.32s var(--ease),
+    border-color 0.28s var(--ease),
+    box-shadow 0.32s var(--ease);
+}
+
+/* Spotlight radial al mover el mouse */
+.menu-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  z-index: 1;
+}
+
+.menu-btn:hover {
+  transform: translateY(-6px);
+  border-color: var(--glass-border-hover);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.48),
+    0 0 28px color-mix(in srgb, var(--accent) 26%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.menu-btn:hover::before {
+  opacity: 1;
+}
+
+.menu-btn:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* Miniatura artística de cabecera en cada botón */
+.menu-btn__art {
+  position: relative;
+  height: 108px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.menu-btn__art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--art);
+  background-size: cover;
+  background-position: var(--art-pos, center);
+  transition: transform 0.55s var(--ease), filter 0.35s ease;
+  filter: saturate(1.12);
+}
+
+.menu-btn:hover .menu-btn__art::before {
+  transform: scale(1.08);
+}
+
+.menu-btn__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 28%, rgba(14, 11, 22, 0.2)) 0%,
+    rgba(16, 12, 26, 0.78) 100%
+  );
+}
+
+.menu-btn__num {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(14, 11, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.menu-btn__num .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.menu-btn__body {
+  position: relative;
+  z-index: 2;
+  padding: 16px 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+}
+
+.menu-btn__title {
+  display: block;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.menu-btn__desc {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.35;
+}
+
+.menu-btn__arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: transform 0.28s var(--ease), background-color 0.28s ease, color 0.28s ease;
+}
+
+.menu-btn:hover .menu-btn__arrow {
+  transform: translateX(4px);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0e0b16;
+}
+
+/* Variantes de color e imagen por ejercicio */
+.btn-ej1 {
+  --accent: #c084fc;
+  --art: url('../img/art-layers.jpg');
+  --art-pos: 25% 40%;
+}
+
+.btn-ej2 {
+  --accent: #f472b6;
+  --art: url('../img/bg-menu.jpg');
+  --art-pos: 60% 35%;
+}
+
+.btn-ej3 {
+  --accent: #2dd4bf;
+  --art: url('../img/art-material-3d.svg');
+  --art-pos: 50% 45%;
+}
+
+.btn-p1 {
+  --accent: #818cf8;
+  --art: url('../img/art-contact.jpg');
+  --art-pos: 50% 60%;
+}
+
+.btn-p2 {
+  --accent: #38bdf8;
+  --art: url('../img/art-material-3d.svg');
+  --art-pos: 80% 30%;
+}
+
+.btn-p3 {
+  --accent: #a78bfa;
+  --art: url('../img/bg-menu.jpg');
+  --art-pos: 20% 70%;
+}
+
+.btn-p4 {
+  --accent: #34d399;
+  --art: url('../img/art-material-3d.svg');
+  --art-pos: 20% 60%;
+}
+
+.btn-quiz {
+  --accent: #fb7185;
+  --art: url('../img/art-layers.jpg');
+  --art-pos: 75% 65%;
+}
+
+@media (max-width: 960px) {
+  .buttons-grid,
+  .buttons-grid--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-shell {
+    padding: 36px 16px 52px;
+  }
+
+  .menu-header {
+    margin-bottom: 32px;
+  }
+
+  .buttons-grid,
+  .buttons-grid--wide {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .menu-btn__art {
+    height: 92px;
+  }
+}

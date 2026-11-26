@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 1 - Tarjeta Material</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="barra__izquierda">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      <h1>Mi app</h1>
+    </div>
+    <a class="barra__volver" href="../index.html" aria-label="Volver al menú principal">
+      <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      <span>Menú principal</span>
+    </a>
+  </header>
+
+  <main class="contenedor">
+    <article class="tarjeta">
+      <div class="tarjeta__imagen">
+        <span class="tarjeta__etiqueta">Ejercicio Resuelto 1 · CSS propio</span>
+      </div>
+      <div class="tarjeta__cuerpo">
+        <h2>Tarjeta Material</h2>
+        <p>Elevación, color con sentido y acciones claras.</p>
+        <div class="acciones">
+          <button class="btn btn--relleno" type="button" data-msg="Acción principal: Aceptar">Aceptar</button>
+          <button class="btn btn--contorno" type="button" data-msg="Acción secundaria: Cancelar">Cancelar</button>
+          <button class="btn btn--texto" type="button" data-msg="Mostrando más información...">Más info</button>
+        </div>
+      </div>
+    </article>
+
+    <section class="panel-tema" aria-label="Prueba interactiva de roles de color">
+      <h3>Prueba de variables de tema (Paso 3.4 de la guía)</h3>
+      <p>
+        Cambia <code>--primario</code>, <code>--contenedor</code> y <code>--sobre-contenedor</code>
+        en un solo lugar para actualizar la barra, el degradado, los botones y el FAB:
+      </p>
+      <div class="swatches">
+        <button
+          class="swatch-btn"
+          type="button"
+          aria-pressed="true"
+          data-primario="#6750a4"
+          data-sobre-primario="#ffffff"
+          data-contenedor="#eaddff"
+          data-sobre-contenedor="#21005d"
+        >
+          <span class="swatch-dot" style="background:#6750a4"></span>
+          Morado M3 (#6750a4)
+        </button>
+        <button
+          class="swatch-btn"
+          type="button"
+          aria-pressed="false"
+          data-primario="#0e7c70"
+          data-sobre-primario="#ffffff"
+          data-contenedor="#b2f1e8"
+          data-sobre-contenedor="#00201c"
+        >
+          <span class="swatch-dot" style="background:#0e7c70"></span>
+          Verde Azulado (#0e7c70)
+        </button>
+        <button
+          class="swatch-btn"
+          type="button"
+          aria-pressed="false"
+          data-primario="#1a56db"
+          data-sobre-primario="#ffffff"
+          data-contenedor="#dbeafe"
+          data-sobre-contenedor="#0f296b"
+        >
+          <span class="swatch-dot" style="background:#1a56db"></span>
+          Azul Zafiro (#1a56db)
+        </button>
+        <button
+          class="swatch-btn"
+          type="button"
+          aria-pressed="false"
+          data-primario="#9c4146"
+          data-sobre-primario="#ffffff"
+          data-contenedor="#ffdad9"
+          data-sobre-contenedor="#40000a"
+        >
+          <span class="swatch-dot" style="background:#9c4146"></span>
+          Terracota (#9c4146)
+        </button>
+      </div>
+    </section>
+
+    <nav class="nav-inferior" aria-label="Navegación entre ejercicios">
+      <a class="btn btn--contorno" href="../index.html">← Volver al menú</a>
+      <a class="btn btn--relleno" href="../ej2/index.html">Siguiente: Ejercicio 2 →</a>
+    </nav>
+  </main>
+
+  <button class="fab" type="button" aria-label="Agregar" data-msg="Botón de acción flotante (FAB) activado">
+    <span class="material-symbols-outlined" aria-hidden="true">add</span>
+  </button>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script>
+    const rootStyle = document.documentElement.style;
+    const snackbar = document.getElementById('snackbar');
+    let timer;
+
+    function mostrarMensaje(texto) {
+      snackbar.textContent = texto;
+      snackbar.classList.add('visible');
+      clearTimeout(timer);
+      timer = setTimeout(() => snackbar.classList.remove('visible'), 2500);
+    }
+
+    document.querySelectorAll('[data-msg]').forEach((btn) => {
+      btn.addEventListener('click', () => mostrarMensaje(btn.dataset.msg));
+    });
+
+    const swatchBtns = document.querySelectorAll('.swatch-btn');
+    swatchBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rootStyle.setProperty('--primario', btn.dataset.primario);
+        rootStyle.setProperty('--sobre-primario', btn.dataset.sobrePrimario);
+        rootStyle.setProperty('--contenedor', btn.dataset.contenedor);
+        rootStyle.setProperty('--sobre-contenedor', btn.dataset.sobreContenedor);
+
+        swatchBtns.forEach((item) => item.setAttribute('aria-pressed', String(item === btn)));
+        mostrarMensaje(`Tema actualizado a ${btn.dataset.primario}`);
+      });
+    });
+  </script>
+</body>
+</html>

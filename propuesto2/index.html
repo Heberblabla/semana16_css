@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesto 2 - Lista de Tarjetas con Botón Flotante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <div class="top-bar__title">
+        <span class="material-symbols-outlined" aria-hidden="true">view_module</span>
+        <h1>Propuesto 2 · Tarjetas Material</h1>
+      </div>
+      <div class="top-bar__actions">
+        <span id="cards-count" class="top-count">6 tarjetas</span>
+        <a class="top-back" href="../index.html">
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
+          <span>Menú</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro-header">
+      <h2>Catálogo de Principios y Componentes</h2>
+      <p>
+        Cuadrícula adaptable (1 columna en móvil, 2 en tablet y 3 en pantallas anchas),
+        elevación animada al pasar el puntero y botón flotante (FAB) para añadir nuevas tarjetas.
+      </p>
+    </div>
+
+    <div class="filter-row" role="group" aria-label="Filtrar tarjetas">
+      <button class="chip" type="button" data-filter="Todas" aria-pressed="true">Todas</button>
+      <button class="chip" type="button" data-filter="Fundamentos" aria-pressed="false">Fundamentos</button>
+      <button class="chip" type="button" data-filter="Componentes" aria-pressed="false">Componentes</button>
+      <button class="chip" type="button" data-filter="Favoritos" aria-pressed="false">Favoritos</button>
+    </div>
+
+    <section id="cards-grid" class="cards-grid" aria-label="Lista de tarjetas"></section>
+
+    <nav class="nav-footer" aria-label="Navegación secuencial">
+      <a class="btn btn--outlined" href="../propuesto1/index.html">← Propuesto 1</a>
+      <a class="btn btn--filled" href="../propuesto3/index.html">Siguiente: Propuesto 3 →</a>
+    </nav>
+  </main>
+
+  <button id="fab-add" class="fab" type="button" aria-label="Agregar nueva tarjeta" title="Agregar tarjeta">
+    <span class="material-symbols-outlined" aria-hidden="true">add</span>
+  </button>
+
+  <dialog id="dialog-add" class="m3-dialog" aria-labelledby="dialog-add-title">
+    <h3 id="dialog-add-title">Nueva tarjeta Material</h3>
+    <p>Completa los datos para incorporarla inmediatamente a la cuadrícula.</p>
+    <form id="form-add-card">
+      <div class="dialog-field">
+        <label for="new-title">Título</label>
+        <input id="new-title" type="text" required placeholder="Ej. Barra de navegación inferior">
+      </div>
+      <div class="dialog-field">
+        <label for="new-category">Categoría</label>
+        <select id="new-category">
+          <option value="Fundamentos">Fundamentos</option>
+          <option value="Componentes">Componentes</option>
+        </select>
+      </div>
+      <div class="dialog-field">
+        <label for="new-text">Descripción</label>
+        <textarea id="new-text" rows="3" required placeholder="Describe brevemente el principio o componente..."></textarea>
+      </div>
+      <div class="dialog-actions">
+        <button id="cancel-add" class="btn btn--text" type="button">Cancelar</button>
+        <button class="btn btn--filled" type="submit">Agregar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-detail" class="m3-dialog" aria-labelledby="detail-title">
+    <h3 id="detail-title">Detalle</h3>
+    <p id="detail-text"></p>
+    <div class="dialog-actions">
+      <button id="close-detail" class="btn btn--filled" type="button">Cerrar</button>
+    </div>
+  </dialog>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
